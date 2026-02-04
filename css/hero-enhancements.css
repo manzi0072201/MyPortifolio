@@ -1,0 +1,384 @@
+/* ===================================
+   HERO SECTION ENHANCEMENTS
+   Enhanced hero with image showcase
+   =================================== */
+
+/* Hero Content Wrapper - Two Column Layout */
+.hero-content-wrapper {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: var(--spacing-16);
+    align-items: center;
+    max-width: 1400px;
+    margin: 0 auto;
+}
+
+.hero-text {
+    max-width: 600px;
+}
+
+/* Hero Image */
+.hero-image {
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    animation: fadeInRight 1s ease-out;
+}
+
+.hero-showcase-image {
+    width: 100%;
+    max-width: 650px;
+    height: auto;
+    border-radius: var(--radius-2xl);
+    box-shadow: var(--shadow-2xl);
+    transform: perspective(1000px) rotateY(-5deg);
+    transition: transform var(--transition-slow);
+}
+
+.hero-showcase-image:hover {
+    transform: perspective(1000px) rotateY(0deg) scale(1.02);
+    box-shadow: 0 30px 60px -12px rgba(0, 0, 0, 0.3);
+}
+
+/* Floating animation for hero image */
+@keyframes float {
+
+    0%,
+    100% {
+        transform: perspective(1000px) rotateY(-5deg) translateY(0px);
+    }
+
+    50% {
+        transform: perspective(1000px) rotateY(-5deg) translateY(-10px);
+    }
+}
+
+.hero-showcase-image {
+    animation: float 6s ease-in-out infinite;
+}
+
+@keyframes fadeInRight {
+    from {
+        opacity: 0;
+        transform: translateX(40px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateX(0);
+    }
+}
+
+/* ===================================
+   WHATSAPP FLOATING BUTTON
+   =================================== */
+
+.whatsapp-float {
+    position: fixed;
+    bottom: 90px;
+    right: 30px;
+    width: 60px;
+    height: 60px;
+    background: linear-gradient(135deg, #25d366 0%, #128c7e 100%);
+    color: white;
+    border-radius: var(--radius-full);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    box-shadow: 0 4px 12px rgba(37, 211, 102, 0.4);
+    z-index: 998;
+    transition: all var(--transition-base);
+    text-decoration: none;
+    animation: pulse 2s ease-in-out infinite;
+}
+
+.whatsapp-float:hover {
+    transform: scale(1.1) translateY(-3px);
+    box-shadow: 0 8px 20px rgba(37, 211, 102, 0.6);
+    background: linear-gradient(135deg, #2ee672 0%, #149e8e 100%);
+}
+
+.whatsapp-float svg {
+    width: 32px;
+    height: 32px;
+}
+
+/* Pulse animation for WhatsApp button */
+@keyframes pulse {
+
+    0%,
+    100% {
+        box-shadow: 0 4px 12px rgba(37, 211, 102, 0.4);
+    }
+
+    50% {
+        box-shadow: 0 4px 12px rgba(37, 211, 102, 0.4), 0 0 0 10px rgba(37, 211, 102, 0.1);
+    }
+}
+
+/* Tooltip for WhatsApp button */
+.whatsapp-float::before {
+    content: 'Chat on WhatsApp';
+    position: absolute;
+    right: 70px;
+    background: var(--bg-elevated);
+    color: var(--text-primary);
+    padding: var(--spacing-2) var(--spacing-4);
+    border-radius: var(--radius-lg);
+    font-size: var(--font-size-sm);
+    font-weight: 600;
+    white-space: nowrap;
+    opacity: 0;
+    visibility: hidden;
+    transition: all var(--transition-base);
+    box-shadow: var(--shadow-md);
+    border: 1px solid var(--border-color);
+}
+
+.whatsapp-float:hover::before {
+    opacity: 1;
+    visibility: visible;
+    right: 75px;
+}
+
+/* ===================================
+   RESPONSIVE
+   =================================== */
+
+/* Tablet */
+@media (max-width: 1024px) {
+    .hero-content-wrapper {
+        grid-template-columns: 1fr;
+        gap: var(--spacing-12);
+    }
+
+    .hero-text {
+        max-width: 100%;
+        text-align: center;
+    }
+
+    .hero-image {
+        order: -1;
+    }
+
+    .hero-showcase-image {
+        max-width: 550px;
+        transform: perspective(1000px) rotateY(0deg);
+    }
+
+    .hero-showcase-image:hover {
+        transform: perspective(1000px) rotateY(0deg) scale(1.02);
+    }
+
+    .hero-buttons {
+        justify-content: center;
+    }
+
+    .tech-icons {
+        justify-content: center;
+    }
+}
+
+/* Mobile */
+@media (max-width: 768px) {
+    .hero-showcase-image {
+        max-width: 100%;
+        border-radius: var(--radius-lg);
+    }
+
+    .whatsapp-float {
+        width: 55px;
+        height: 55px;
+        bottom: 80px;
+        right: 20px;
+    }
+
+    .whatsapp-float svg {
+        width: 28px;
+        height: 28px;
+    }
+
+    .whatsapp-float::before {
+        display: none;
+    }
+}
+
+/* Small Mobile */
+@media (max-width: 480px) {
+    .hero-content-wrapper {
+        gap: var(--spacing-8);
+    }
+
+    .whatsapp-float {
+        width: 50px;
+        height: 50px;
+        bottom: 70px;
+        right: 15px;
+    }
+}
+
+/* ===================================
+   ENHANCED WELCOME LABEL
+   =================================== */
+
+.hero-welcome-wrapper {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--spacing-3);
+    padding: var(--spacing-3) var(--spacing-6);
+    background: linear-gradient(135deg, rgba(99, 102, 241, 0.15) 0%, rgba(139, 92, 246, 0.15) 100%);
+    border: 2px solid transparent;
+    background-clip: padding-box;
+    border-radius: var(--radius-full);
+    position: relative;
+    margin-bottom: var(--spacing-6);
+    animation: slideInLeft 0.8s ease-out;
+}
+
+.hero-welcome-wrapper::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    border-radius: var(--radius-full);
+    padding: 2px;
+    background: linear-gradient(135deg, var(--primary), var(--secondary));
+    -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+    -webkit-mask-composite: xor;
+    mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+    mask-composite: exclude;
+    opacity: 0.8;
+}
+
+.hero-welcome-icon {
+    font-size: var(--font-size-xl);
+    animation: wave 2s ease-in-out infinite;
+    transform-origin: 70% 70%;
+}
+
+@keyframes wave {
+
+    0%,
+    100% {
+        transform: rotate(0deg);
+    }
+
+    10%,
+    30% {
+        transform: rotate(14deg);
+    }
+
+    20%,
+    40% {
+        transform: rotate(-8deg);
+    }
+
+    50% {
+        transform: rotate(14deg);
+    }
+
+    60% {
+        transform: rotate(0deg);
+    }
+}
+
+.hero-label {
+    font-size: var(--font-size-base);
+    font-weight: 700;
+    background: var(--gradient-primary);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+    letter-spacing: 0.5px;
+    text-transform: uppercase;
+}
+
+.hero-sparkle {
+    font-size: var(--font-size-lg);
+    animation: sparkle 2s ease-in-out infinite;
+}
+
+@keyframes sparkle {
+
+    0%,
+    100% {
+        opacity: 1;
+        transform: scale(1) rotate(0deg);
+    }
+
+    50% {
+        opacity: 0.5;
+        transform: scale(1.2) rotate(180deg);
+    }
+}
+
+/* ===================================
+   TYPEWRITER EFFECT STYLES
+   =================================== */
+
+.hero-subtitle {
+    min-height: 40px;
+    display: flex;
+    align-items: center;
+    gap: 4px;
+}
+
+.typewriter {
+    display: inline-block;
+    font-size: var(--font-size-2xl);
+    font-weight: 600;
+    color: var(--text-primary);
+}
+
+.cursor {
+    display: inline-block;
+    width: 2px;
+    height: 1.2em;
+    background-color: var(--primary);
+    margin-left: 2px;
+    animation: blink 1s step-end infinite;
+    vertical-align: text-bottom;
+}
+
+@keyframes blink {
+
+    0%,
+    50% {
+        opacity: 1;
+    }
+
+    51%,
+    100% {
+        opacity: 0;
+    }
+}
+
+/* Name typing effect */
+#typed-name {
+    display: inline-block;
+    transition: opacity 0.3s ease-in;
+}
+
+/* Responsive adjustments for typewriter */
+@media (max-width: 768px) {
+    .hero-welcome-wrapper {
+        padding: var(--spacing-2) var(--spacing-4);
+        gap: var(--spacing-2);
+    }
+
+    .hero-welcome-icon {
+        font-size: var(--font-size-lg);
+    }
+
+    .hero-label {
+        font-size: var(--font-size-sm);
+    }
+
+    .hero-sparkle {
+        font-size: var(--font-size-base);
+    }
+
+    .typewriter {
+        font-size: var(--font-size-lg);
+    }
+}

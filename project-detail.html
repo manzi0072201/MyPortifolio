@@ -1,0 +1,228 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description"
+        content="E-Commerce Platform project details - Full-featured online store with React and Node.js">
+    <title>E-Commerce Platform - Project Details | MK Bonheur</title>
+
+    <link rel="stylesheet" href="css/main.css">
+    <link rel="stylesheet" href="css/components.css">
+    <link rel="stylesheet" href="css/pages.css">
+</head>
+
+<body>
+    <nav class="navbar">
+        <div class="container">
+            <a href="index.html" class="navbar-brand">MK Bonheur</a>
+            <ul class="navbar-menu">
+                <li><a href="index.html" class="navbar-link">Home</a></li>
+                <li><a href="about.html" class="navbar-link">About</a></li>
+                <li><a href="projects.html" class="navbar-link active">Projects</a></li>
+                <li><a href="services.html" class="navbar-link">Services</a></li>
+                <li><a href="blog.html" class="navbar-link">Blog</a></li>
+                <li><a href="contact.html" class="navbar-link">Contact</a></li>
+            </ul>
+            <div class="navbar-actions">
+                <div class="theme-toggle" id="theme-toggle">
+                    <div class="theme-toggle-slider">🌙</div>
+                </div>
+                <button class="menu-toggle"><span></span><span></span><span></span></button>
+            </div>
+        </div>
+    </nav>
+
+    <div class="project-detail-hero">
+        <div class="container">
+            <a href="projects.html"
+                style="color: var(--primary); font-weight: 600; display: inline-block; margin-bottom: var(--spacing-6);">←
+                Back to Projects</a>
+
+            <div class="project-detail-header">
+                <h1 class="project-detail-title">E-Commerce Platform</h1>
+                <p class="section-description">
+                    A full-featured e-commerce solution with real-time inventory management,
+                    secure payment processing, and comprehensive analytics dashboard
+                </p>
+
+                <div class="project-detail-meta">
+                    <a href="#" class="btn btn-secondary" target="_blank">
+                        View Code
+                    </a>
+                    <a href="https://www.itg.co.rw" class="btn btn-primary">
+                        Live Demo
+                    </a>
+                </div>
+            </div>
+
+            <div
+                style="width: 100%; max-height: 600px; background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); border-radius: var(--radius-2xl); box-shadow: var(--shadow-2xl); margin-bottom: var(--spacing-16); display: flex; align-items: center; justify-content: center; padding: var(--spacing-16); min-height: 400px;">
+                <div style="text-align: center; color: white;">
+                    <div style="font-size: 120px; margin-bottom: var(--spacing-6);">🛒</div>
+                    <h2 style="color: white; margin-bottom: var(--spacing-4);">E-Commerce Platform</h2>
+                    <p style="font-size: var(--font-size-lg); opacity: 0.9;">Modern Online Shopping Experience</p>
+                </div>
+            </div>
+
+            <div class="project-detail-content">
+                <div>
+                    <h2>Project Overview</h2>
+                    <p class="project-description-full">
+                        This e-commerce platform was built to provide a seamless shopping experience for customers
+                        while giving administrators powerful tools to manage products, orders, and inventory.
+                        The application features a modern, responsive design that works flawlessly across all devices.
+                    </p>
+
+                    <p class="project-description-full">
+                        The platform integrates with Stripe for secure payment processing and includes real-time
+                        inventory updates to prevent overselling. Customers can browse products, add items to their
+                        cart,
+                        and complete purchases with confidence.
+                    </p>
+
+                    <h2 style="margin-top: var(--spacing-12);">Key Features</h2>
+                    <ul class="project-features">
+                        <li>User authentication and authorization</li>
+                        <li>Product catalog with search and filters</li>
+                        <li>Shopping cart with real-time updates</li>
+                        <li>Secure payment processing with Stripe</li>
+                        <li>Order tracking and history</li>
+                        <li>Admin dashboard for inventory management</li>
+                        <li>Sales analytics and reporting</li>
+                        <li>Email notifications for orders</li>
+                        <li>Responsive design for all devices</li>
+                        <li>SEO optimized product pages</li>
+                    </ul>
+
+                    <h2 style="margin-top: var(--spacing-12);">Technical Challenges</h2>
+                    <p class="project-description-full">
+                        One of the main challenges was implementing real-time inventory tracking to prevent race
+                        conditions
+                        when multiple users attempt to purchase the same product simultaneously. This was solved using
+                        optimistic locking in MongoDB and implementing a reservation system.
+                    </p>
+
+                    <p class="project-description-full">
+                        Performance optimization was crucial, especially for the product catalog. Implemented
+                        server-side
+                        pagination, image lazy loading, and Redis caching to ensure fast page loads even with thousands
+                        of products.
+                    </p>
+
+                    <h2 style="margin-top: var(--spacing-12);">Results & Impact</h2>
+                    <p class="project-description-full">
+                        The platform successfully handles thousands of daily transactions with 99.9% uptime.
+                        Average page load time is under 2 seconds, and the checkout conversion rate improved by 35%
+                        compared to the previous solution.
+                    </p>
+                </div>
+
+                <div class="project-sidebar">
+                    <div class="project-info-card">
+                        <h3>Technology Stack</h3>
+                        <div class="project-tech" style="margin-top: var(--spacing-4);">
+                            <span class="tech-badge">React</span>
+                            <span class="tech-badge">Node.js</span>
+                            <span class="tech-badge">Express</span>
+                            <span class="tech-badge">MongoDB</span>
+                            <span class="tech-badge">Redis</span>
+                            <span class="tech-badge">Stripe API</span>
+                            <span class="tech-badge">AWS S3</span>
+                            <span class="tech-badge">Docker</span>
+                        </div>
+                    </div>
+
+                    <div class="project-info-card">
+                        <h3>Project Details</h3>
+                        <div style="margin-top: var(--spacing-4); color: var(--text-secondary);">
+                            <p style="margin-bottom: var(--spacing-3);"><strong
+                                    style="color: var(--text-primary);">Client:</strong> E-Commerce Startup</p>
+                            <p style="margin-bottom: var(--spacing-3);"><strong
+                                    style="color: var(--text-primary);">Duration:</strong> 4 months</p>
+                            <p style="margin-bottom: var(--spacing-3);"><strong
+                                    style="color: var(--text-primary);">Role:</strong> Full-Stack Developer</p>
+                            <p style="margin-bottom: var(--spacing-3);"><strong
+                                    style="color: var(--text-primary);">Year:</strong> 2023</p>
+                        </div>
+                    </div>
+
+                    <div class="project-info-card">
+                        <h3>Links</h3>
+                        <div
+                            style="margin-top: var(--spacing-4); display: flex; flex-direction: column; gap: var(--spacing-3);">
+                            <a href="https://github.com" class="btn btn-secondary" target="_blank" style="width: 100%;">
+                                GitHub Repository
+                            </a>
+                            <a href="#" class="btn btn-primary" style="width: 100%;">
+                                Live Demo
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="project-gallery">
+                <div class="gallery-image"
+                    style="background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%); display: flex; align-items: center; justify-content: center; color: white; font-size: 48px;">
+                    🏠
+                </div>
+                <div class="gallery-image"
+                    style="background: linear-gradient(135deg, #4facfe 0%, #00f2fe 100%); display: flex; align-items: center; justify-content: center; color: white; font-size: 48px;">
+                    🛍️
+                </div>
+                <div class="gallery-image"
+                    style="background: linear-gradient(135deg, #43e97b 0%, #38f9d7 100%); display: flex; align-items: center; justify-content: center; color: white; font-size: 48px;">
+                    💳
+                </div>
+                <div class="gallery-image"
+                    style="background: linear-gradient(135deg, #fa709a 0%, #fee140 100%); display: flex; align-items: center; justify-content: center; color: white; font-size: 48px;">
+                    📊
+                </div>
+            </div>
+
+            <div
+                style="margin-top: var(--spacing-16); padding: var(--spacing-8); background: var(--bg-secondary); border-radius: var(--radius-xl); text-align: center;">
+                <h3>Interested in a similar project?</h3>
+                <p style="margin: var(--spacing-4) 0; color: var(--text-secondary);">
+                    Let's discuss how I can help bring your ideas to life
+                </p>
+                <div
+                    style="display: flex; gap: var(--spacing-4); justify-content: center; margin-top: var(--spacing-6);">
+                    <a href="projects.html" class="btn btn-secondary">View More Projects</a>
+                    <a href="contact.html" class="btn btn-primary">Start a Project</a>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <h3>MK Bonheur</h3>
+                    <p>Software Developer passionate about creating elegant solutions to complex problems.</p>
+                </div>
+                <div class="footer-section">
+                    <h3>Quick Links</h3>
+                    <ul class="footer-links">
+                        <li><a href="about.html">About Me</a></li>
+                        <li><a href="projects.html">Projects</a></li>
+                        <li><a href="services.html">Services</a></li>
+                        <li><a href="blog.html">Blog</a></li>
+                    </ul>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2026 MK Bonheur. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <button class="scroll-to-top" id="scroll-to-top">↑</button>
+    <script src="js/main.js"></script>
+    <script src="js/animations.js"></script>
+</body>
+
+</html>

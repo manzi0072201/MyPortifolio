@@ -1,0 +1,213 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Building Scalable React Applications - A comprehensive guide to best practices">
+    <title>Building Scalable React Applications - Blog | MK Bonheur</title>
+
+    <link rel="stylesheet" href="css/main.css">
+    <link rel="stylesheet" href="css/components.css">
+    <link rel="stylesheet" href="css/pages.css">
+</head>
+
+<body>
+    <nav class="navbar">
+        <div class="container">
+            <a href="index.html" class="navbar-brand">MK Bonheur</a>
+            <ul class="navbar-menu">
+                <li><a href="index.html" class="navbar-link">Home</a></li>
+                <li><a href="about.html" class="navbar-link">About</a></li>
+                <li><a href="projects.html" class="navbar-link">Projects</a></li>
+                <li><a href="services.html" class="navbar-link">Services</a></li>
+                <li><a href="blog.html" class="navbar-link active">Blog</a></li>
+                <li><a href="contact.html" class="navbar-link">Contact</a></li>
+            </ul>
+            <div class="navbar-actions">
+                <div class="theme-toggle" id="theme-toggle">
+                    <div class="theme-toggle-slider">🌙</div>
+                </div>
+                <button class="menu-toggle"><span></span><span></span><span></span></button>
+            </div>
+        </div>
+    </nav>
+
+    <article class="section">
+        <div class="container">
+            <div class="blog-post-hero">
+                <a href="blog.html"
+                    style="color: var(--primary); font-weight: 600; display: inline-block; margin-bottom: var(--spacing-6);">←
+                    Back to Blog</a>
+                <h1 class="blog-post-title">Building Scalable React Applications</h1>
+                <div class="blog-post-meta">
+                    <span>By Your Name</span>
+                    <span>•</span>
+                    <span>January 15, 2024</span>
+                    <span>•</span>
+                    <span>8 min read</span>
+                </div>
+            </div>
+
+            <div
+                style="width: 100%; height: 400px; background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); border-radius: var(--radius-2xl); margin: var(--spacing-12) auto; display: flex; align-items: center; justify-content: center; font-size: 120px; color: white; box-shadow: var(--shadow-xl);">
+                ⚛
+            </div>
+
+            <div class="blog-post-content">
+                <p>
+                    Building scalable React applications requires more than just understanding the framework. It
+                    involves
+                    making architectural decisions that will support your application's growth over time. In this
+                    article,
+                    we'll explore best practices and patterns that have proven effective in large-scale applications.
+                </p>
+
+                <h2>Component Architecture</h2>
+                <p>
+                    A solid component architecture is the foundation of any scalable React application. The key is to
+                    create reusable, maintainable components that follow the single responsibility principle.
+                </p>
+
+                <h3>Container vs Presentational Components</h3>
+                <p>
+                    Separating your components into containers (smart components) and presentational (dumb components)
+                    helps maintain a clear separation of concerns:
+                </p>
+
+                <pre><code>// Presentational Component
+const UserCard = ({ user, onEdit }) => (
+  &lt;div className="user-card"&gt;
+    &lt;h3&gt;{user.name}&lt;/h3&gt;
+    &lt;p&gt;{user.email}&lt;/p&gt;
+    &lt;button onClick={onEdit}&gt;Edit&lt;/button&gt;
+  &lt;/div&gt;
+);
+
+// Container Component
+const UserCardContainer = ({ userId }) => {
+  const [user, setUser] = useState(null);
+  
+  useEffect(() => {
+    fetchUser(userId).then(setUser);
+  }, [userId]);
+  
+  const handleEdit = () => {
+    // Handle edit logic
+  };
+  
+  return user ? &lt;UserCard user={user} onEdit={handleEdit} /&gt; : null;
+};</code></pre>
+
+                <h2>State Management</h2>
+                <p>
+                    As your application grows, managing state becomes increasingly complex. Choose the right state
+                    management solution based on your needs:
+                </p>
+
+                <ul style="margin: var(--spacing-6) 0; padding-left: var(--spacing-8);">
+                    <li style="margin-bottom: var(--spacing-3);">
+                        <strong>Local State:</strong> Use React's <code>useState</code> for component-specific data
+                    </li>
+                    <li style="margin-bottom: var(--spacing-3);">
+                        <strong>Context API:</strong> For app-wide state that doesn't change frequently
+                    </li>
+                    <li style="margin-bottom: var(--spacing-3);">
+                        <strong>Redux/Zustand:</strong> For complex state management with multiple data sources
+                    </li>
+                </ul>
+
+                <h2>Performance Optimization</h2>
+                <p>
+                    Performance is crucial for scalability. Here are key optimization techniques:
+                </p>
+
+                <h3>Code Splitting</h3>
+                <p>
+                    Break your application into smaller chunks that load on demand:
+                </p>
+
+                <pre><code>const Dashboard = lazy(() => import('./Dashboard'));
+const Profile = lazy(() => import('./Profile'));
+
+function App() {
+  return (
+    &lt;Suspense fallback={&lt;Loading /&gt;}&gt;
+      &lt;Routes&gt;
+        &lt;Route path="/dashboard" element={&lt;Dashboard /&gt;} /&gt;
+        &lt;Route path="/profile" element={&lt;Profile /&gt;} /&gt;
+      &lt;/Routes&gt;
+    &lt;/Suspense&gt;
+  );
+}</code></pre>
+
+                <h3>Memoization</h3>
+                <p>
+                    Use React's memoization hooks to prevent unnecessary re-renders:
+                </p>
+
+                <pre><code>const MemoizedComponent = React.memo(({ data }) => {
+  return &lt;div&gt;{data.title}&lt;/div&gt;;
+});
+
+const expensiveCalculation = useMemo(() => {
+  return data.filter(item => item.active).map(item => item.value);
+}, [data]);</code></pre>
+
+                <h2>Conclusion</h2>
+                <p>
+                    Building scalable React applications is an ongoing process that requires careful planning and
+                    continuous refinement. By following these best practices and staying updated with the latest
+                    patterns, you can create applications that grow with your business needs.
+                </p>
+
+                <p>
+                    Remember: scalability isn't just about handling more users—it's about maintaining code quality,
+                    developer productivity, and user experience as your application evolves.
+                </p>
+            </div>
+
+            <div
+                style="margin-top: var(--spacing-16); padding: var(--spacing-8); background: var(--bg-secondary); border-radius: var(--radius-xl); text-align: center;">
+                <h3>Enjoyed this article?</h3>
+                <p style="margin: var(--spacing-4) 0;">
+                    Check out more articles or get in touch to discuss your project
+                </p>
+                <div
+                    style="display: flex; gap: var(--spacing-4); justify-content: center; margin-top: var(--spacing-6);">
+                    <a href="blog.html" class="btn btn-secondary">More Articles</a>
+                    <a href="contact.html" class="btn btn-primary">Contact Me</a>
+                </div>
+            </div>
+        </div>
+    </article>
+
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <h3>MK Bonheur</h3>
+                    <p>Software Developer passionate about creating elegant solutions to complex problems.</p>
+                </div>
+                <div class="footer-section">
+                    <h3>Quick Links</h3>
+                    <ul class="footer-links">
+                        <li><a href="about.html">About Me</a></li>
+                        <li><a href="projects.html">Projects</a></li>
+                        <li><a href="services.html">Services</a></li>
+                        <li><a href="blog.html">Blog</a></li>
+                    </ul>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2026 MK Bonheur. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <button class="scroll-to-top" id="scroll-to-top">↑</button>
+    <script src="js/main.js"></script>
+    <script src="js/animations.js"></script>
+</body>
+
+</html>
